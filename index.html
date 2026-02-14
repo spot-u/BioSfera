@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioSfera — Bioclimatic Dome Communities</title>
+<meta name="description" content="Sustainable bioclimatic dome communities. Hurricane-proof, earthquake-resistant, zero-cement construction in harmony with nature.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --forest: #2D4A3E;
+  --forest-deep: #1B3329;
+  --terra: #C4734B;
+  --terra-light: #D4926E;
+  --terra-dark: #A85D3A;
+  --sand: #F5F0E8;
+  --sand-dark: #DED5C5;
+  --sage: #8BA889;
+  --sage-light: #D4DFD0;
+  --charcoal: #1A1A1A;
+  --charcoal-light: #4A4A4A;
+  --warm-white: #FEFCF8;
+  --cream: #F9F6F0;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 300;
+  color: var(--charcoal);
+  background: var(--cream);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.section-label {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--terra);
+  margin-bottom: 1rem;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes drawLine {
+  from { width: 0; }
+  to { width: 60px; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.15s; }
+.reveal-delay-2 { transition-delay: 0.3s; }
+.reveal-delay-3 { transition-delay: 0.45s; }
+.reveal-delay-4 { transition-delay: 0.6s; }
+
+/* --- NAVBAR (VERTICAL RIGHT SIDEBAR) --- */
+.navbar {
+  position: fixed;
+  top: 0; right: 0;
+  width: auto;
+  height: 100vh;
+  z-index: 1000;
+  padding: 1.5rem 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1.2rem;
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+.navbar.scrolled {
+  background: rgba(254, 252, 248, 0.85);
+  backdrop-filter: blur(20px);
+  box-shadow: -1px 0 30px rgba(0,0,0,0.06);
+}
+.navbar-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--cream);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  background: rgba(45,74,62,0.88);
+  backdrop-filter: blur(8px);
+  padding: 0.5rem 0.8rem;
+  border-radius: 2px;
+  box-shadow: 0 2px 12px rgba(27,51,41,0.15);
+  writing-mode: horizontal-tb;
+}
+.navbar-logo span { color: var(--terra-light); }
+.navbar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  list-style: none;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+.navbar-links a {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-decoration: none;
+  transition: all 0.3s;
+  padding: 0.4rem 0.7rem;
+  background: rgba(45,74,62,0.82);
+  backdrop-filter: blur(8px);
+  border-radius: 2px;
+  white-space: nowrap;
+  box-shadow: 0 1px 8px rgba(27,51,41,0.12);
+  writing-mode: horizontal-tb;
+}
+.navbar-links a:hover { color: #fff; background: rgba(139,168,137,0.9); }
+
+.btn-join {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.5rem 0.8rem;
+  border: 1.5px solid var(--terra-light);
+  color: var(--cream);
+  text-decoration: none;
+  transition: all 0.4s ease;
+  background: rgba(196,115,75,0.85);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  white-space: nowrap;
+  border-radius: 2px;
+  box-shadow: 0 1px 8px rgba(27,51,41,0.12);
+}
+.btn-join:hover { background: var(--terra); color: white; }
+
+.lang-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-left: 0;
+  padding-left: 0;
+  border-left: none;
+  padding-top: 0.5rem;
+  border-top: none;
+  list-style: none;
+  background: rgba(27,51,41,0.7);
+  backdrop-filter: blur(8px);
+  border-radius: 2px;
+  padding: 0.3rem 0.35rem;
+}
+.lang-btn {
+  padding: 0.22rem 0.35rem;
+  border: none;
+  background: transparent;
+  color: rgba(212,223,208,0.9);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  transition: all 0.3s;
+  border-radius: 2px;
+}
+.lang-btn.active { color: #fff; background: rgba(196,115,75,0.85); }
+.lang-btn:hover { color: #fff; background: rgba(139,168,137,0.5); }
+.lang-btn.active:hover { background: rgba(196,115,75,1); }
+.lang-divider { color: rgba(212,223,208,0.4); font-weight: 300; }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1001;
+}
+.hamburger span {
+  width: 24px;
+  height: 1.5px;
+  background: var(--charcoal);
+  transition: all 0.3s;
+}
+
+/* --- HERO --- */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+}
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 5rem 4rem 5rem;
+  position: relative;
+  z-index: 2;
+  background: var(--cream);
+}
+.hero-tagline {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--terra);
+  margin-bottom: 2rem;
+  animation: fadeUp 1s ease 0.2s both;
+}
+.hero h1 {
+  font-size: clamp(2.6rem, 4.5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  color: var(--forest-deep);
+  animation: fadeUp 1s ease 0.4s both;
+}
+.hero h1 em { font-style: italic; color: var(--terra); }
+.hero-line {
+  width: 0; height: 2px;
+  background: linear-gradient(90deg, var(--terra), var(--sage));
+  margin-bottom: 2rem;
+  animation: drawLine 1s ease 0.6s both;
+}
+.hero-desc {
+  font-size: 1.05rem;
+  color: var(--charcoal-light);
+  max-width: 440px;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 1s ease 0.7s both;
+}
+.hero-cta {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  animation: fadeUp 1s ease 0.9s both;
+}
+.btn-primary {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 1rem 2.5rem;
+  background: var(--forest);
+  color: var(--cream);
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  border-radius: 2px;
+}
+.btn-primary:hover { background: var(--terra); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(196,115,75,0.2); }
+.btn-secondary {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--charcoal-light);
+  text-decoration: none;
+  padding: 0.6rem 1.2rem;
+  border-bottom: 1px solid var(--terra-light);
+  transition: all 0.3s;
+}
+.btn-secondary:hover { color: var(--terra); border-color: var(--terra); }
+
+.hero-image {
+  position: relative;
+  overflow: hidden;
+  animation: scaleIn 1.2s ease 0.3s both;
+}
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(45,74,62,0.15), transparent 50%);
+}
+
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 3rem;
+  animation: fadeUp 1s ease 1.1s both;
+}
+.hero-stat { text-align: left; }
+.hero-stat-number {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  color: var(--terra);
+  line-height: 1;
+}
+.hero-stat-text {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--charcoal-light);
+  margin-top: 0.3rem;
+}
+
+/* --- MISSION --- */
+.mission {
+  padding: 6rem 5rem;
+  background: var(--forest-deep);
+  color: var(--cream);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.mission::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(139,168,137,0.1), transparent 60%),
+              radial-gradient(ellipse at 70% 50%, rgba(196,115,75,0.06), transparent 60%);
+}
+.mission-inner { max-width: 750px; margin: 0 auto; position: relative; z-index: 1; }
+.mission q {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.6;
+  display: block;
+  quotes: none;
+}
+.mission .dot { width: 5px; height: 5px; background: var(--terra); border-radius: 50%; margin: 1.8rem auto; }
+
+/* --- TECHNOLOGY --- */
+.technology {
+  padding: 7rem 5rem;
+  background: var(--warm-white);
+  position: relative;
+}
+.tech-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.tech-header h2 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  color: var(--forest-deep);
+  margin-bottom: 1rem;
+}
+.tech-header p { color: var(--charcoal-light); max-width: 550px; margin: 0 auto; }
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.tech-card {
+  padding: 2.5rem 2rem;
+  background: var(--cream);
+  border: 1px solid rgba(222,213,197,0.6);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.tech-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--forest), var(--terra));
+  transform: scaleX(0);
+  transition: transform 0.5s ease;
+}
+.tech-card:hover::before { transform: scaleX(1); }
+.tech-card:hover { transform: translateY(-4px); box-shadow: 0 15px 40px rgba(0,0,0,0.06); border-color: transparent; }
+.tech-icon {
+  width: 60px; height: 60px;
+  margin: 0 auto 1.5rem;
+  background: var(--sage-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--forest);
+  transition: all 0.4s;
+}
+.tech-card:hover .tech-icon { background: var(--terra); color: white; }
+.tech-card h4 {
+  font-size: 1.2rem;
+  margin-bottom: 0.6rem;
+  color: var(--forest-deep);
+}
+.tech-card p {
+  font-size: 0.9rem;
+  color: var(--charcoal-light);
+}
+
+/* --- FEATURES --- */
+.features {
+  padding: 7rem 5rem;
+  background: var(--cream);
+}
+.features-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.features-header h2 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  color: var(--forest-deep);
+  margin-bottom: 1rem;
+}
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.feature-item {
+  display: flex;
+  gap: 1.2rem;
+  padding: 1.8rem;
+  background: var(--warm-white);
+  border: 1px solid rgba(222,213,197,0.5);
+  transition: all 0.3s;
+}
+.feature-item:hover { border-color: var(--terra-light); transform: translateX(4px); }
+.feature-icon {
+  width: 48px; height: 48px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--forest), var(--sage));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.2rem;
+}
+.feature-text h4 {
+  font-size: 1.1rem;
+  color: var(--forest-deep);
+  margin-bottom: 0.3rem;
+}
+.feature-text p {
+  font-size: 0.88rem;
+  color: var(--charcoal-light);
+}
+
+/* --- ECOLOGY --- */
+.ecology {
+  padding: 7rem 5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  background: var(--warm-white);
+}
+.ecology-image { position: relative; }
+.ecology-image img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+.ecology-image::before {
+  content: '';
+  position: absolute;
+  top: -15px; left: -15px;
+  width: 100%; height: 100%;
+  border: 1px solid var(--sage);
+  z-index: -1;
+}
+.ecology-content h2 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  color: var(--forest-deep);
+  margin-bottom: 1.5rem;
+}
+.ecology-content h2 em { font-style: italic; color: var(--terra); }
+.ecology-text {
+  font-size: 0.95rem;
+  color: var(--charcoal-light);
+  margin-bottom: 1.5rem;
+}
+.eco-features {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+.eco-feature {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.6rem 1rem;
+  background: var(--cream);
+  border-left: 3px solid var(--sage);
+  font-size: 0.9rem;
+  color: var(--charcoal);
+}
+.eco-check { color: var(--forest); font-weight: 700; }
+
+/* --- EDUCATION --- */
+.education {
+  padding: 7rem 5rem;
+  background: var(--forest-deep);
+  color: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+.education::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 80% 20%, rgba(196,115,75,0.08), transparent 50%);
+}
+.edu-header {
+  text-align: center;
+  margin-bottom: 4rem;
+  position: relative;
+  z-index: 1;
+}
+.edu-header h2 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  color: var(--cream);
+  margin-bottom: 1rem;
+}
+.edu-header p { color: var(--sage-light); max-width: 550px; margin: 0 auto; }
+
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  position: relative;
+  z-index: 1;
+}
+.edu-card {
+  padding: 2.5rem 2rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(4px);
+  transition: all 0.4s;
+}
+.edu-card:hover { background: rgba(255,255,255,0.1); border-color: var(--terra-light); transform: translateY(-4px); }
+.edu-card h4 {
+  font-size: 1.2rem;
+  color: var(--terra-light);
+  margin-bottom: 0.8rem;
+}
+.edu-card p {
+  font-size: 0.9rem;
+  color: var(--sage-light);
+  line-height: 1.7;
+}
+
+/* --- GALLERY --- */
+.gallery {
+  padding: 7rem 5rem;
+  background: var(--cream);
+}
+.gallery-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.gallery-header h2 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  color: var(--forest-deep);
+  margin-bottom: 0.5rem;
+}
+.gallery-header p { color: var(--charcoal-light); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 250px 250px;
+  gap: 1rem;
+}
+.gallery-item {
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.gallery-item:first-child { grid-row: span 2; }
+.gallery-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gallery-item:hover img { transform: scale(1.06); }
+.gallery-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(27,51,41,0.4), transparent 50%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.gallery-item:hover::after { opacity: 1; }
+
+/* --- CONTACT --- */
+.contact {
+  padding: 7rem 5rem;
+  background: var(--warm-white);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+.contact-info h2 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  color: var(--forest-deep);
+  margin-bottom: 1.5rem;
+}
+.contact-info h2 em { font-style: italic; color: var(--terra); }
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.contact-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.contact-icon {
+  width: 42px; height: 42px;
+  border: 1px solid var(--sage);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--forest);
+  font-size: 1rem;
+  border-radius: 50%;
+}
+.contact-item-text h5 {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  margin-bottom: 0.2rem;
+}
+.contact-item-text p, .contact-item-text a {
+  font-size: 0.92rem;
+  color: var(--charcoal-light);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.contact-item-text a:hover { color: var(--terra); }
+
+.contact-form {
+  background: var(--cream);
+  padding: 2.5rem;
+  border: 1px solid rgba(222,213,197,0.6);
+}
+.contact-form h4 {
+  font-size: 1.3rem;
+  color: var(--forest-deep);
+  margin-bottom: 1.5rem;
+}
+.form-group { margin-bottom: 1.2rem; }
+.form-group label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--charcoal-light);
+  margin-bottom: 0.4rem;
+}
+.form-group input, .form-group textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--sand-dark);
+  background: var(--warm-white);
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--charcoal);
+  transition: border-color 0.3s;
+  outline: none;
+}
+.form-group input:focus, .form-group textarea:focus { border-color: var(--terra); }
+.form-group textarea { height: 120px; resize: vertical; }
+.form-submit {
+  width: 100%;
+  padding: 1rem;
+  background: var(--forest);
+  color: var(--cream);
+  border: none;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.form-submit:hover { background: var(--terra); }
+
+/* --- FOOTER --- */
+.footer {
+  padding: 3rem 5rem;
+  background: var(--charcoal);
+  color: var(--sand-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.2rem;
+  color: var(--cream);
+}
+.footer-logo span { color: var(--terra); }
+.footer-text { font-size: 0.75rem; letter-spacing: 0.05em; }
+.footer-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.footer-links a {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sand-dark);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--terra); }
+
+/* --- MOBILE --- */
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-content { padding: 4rem 3rem 4rem; }
+  .hero-image { height: 50vh; }
+  .ecology { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 3rem; }
+  .ecology-image img { height: 350px; }
+  .contact { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 3rem; }
+  .tech-grid { grid-template-columns: 1fr 1fr; }
+  .edu-grid { grid-template-columns: 1fr 1fr; }
+  .features-grid { grid-template-columns: 1fr; }
+  .technology, .features, .gallery, .education { padding: 5rem 3rem; }
+  .mission { padding: 4rem 3rem; }
+}
+
+@media (max-width: 768px) {
+  /* On mobile, navbar becomes top horizontal bar with hamburger */
+  .navbar {
+    position: fixed;
+    top: 0; left: 0; right: auto;
+    width: 100%; height: auto;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+  }
+  .navbar.scrolled { padding: 0.8rem 1.5rem; }
+  .navbar-links {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100vh;
+    background: var(--cream);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+  }
+  .navbar-links.open { display: flex; }
+  .navbar-links a { font-size: 1rem; background: rgba(45,74,62,0.12); color: var(--forest-deep); }
+  .lang-toggle { border-top: none; padding-top: 0; margin-top: 1rem; }
+  .hamburger { display: flex; }
+  .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
+  .hamburger.active span:nth-child(2) { opacity: 0; }
+  .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -4px); }
+
+  .hero-content { padding: 5rem 1.5rem 3rem; }
+  .hero h1 { font-size: 2.2rem; }
+  .hero-stats { flex-direction: column; gap: 1.5rem; }
+  .technology, .features, .gallery, .education, .ecology { padding: 4rem 1.5rem; }
+  .tech-grid { grid-template-columns: 1fr; }
+  .edu-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .gallery-item:first-child { grid-row: auto; }
+  .contact { padding: 4rem 1.5rem; }
+  .mission { padding: 3rem 1.5rem; }
+  .footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+  .footer-links { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="navbar-logo">Bio<span>Sfera</span></a>
+  <ul class="navbar-links" id="navLinks">
+    <li><a href="#technology" data-i18n="nav_tech">Technology</a></li>
+    <li><a href="#features" data-i18n="nav_features">Features</a></li>
+    <li><a href="#ecology" data-i18n="nav_ecology">Ecology</a></li>
+    <li><a href="#education" data-i18n="nav_education">Education</a></li>
+    <li><a href="#gallery" data-i18n="nav_gallery">Gallery</a></li>
+    <li><a href="#contact" class="btn-join" data-i18n="nav_join">Join Us</a></li>
+    <li class="lang-toggle" id="langToggle">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <span class="lang-divider">|</span>
+      <button class="lang-btn" data-lang="es">ES</button>
+      <span class="lang-divider">|</span>
+      <button class="lang-btn" data-lang="ru">RU</button>
+    </li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-tagline" data-i18n="hero_tagline">Sustainable Living Redefined</p>
+    <h1 data-i18n="hero_title" data-i18n-html="true">Bioclimatic Domes<br>for a <em>Better World</em></h1>
+    <div class="hero-line"></div>
+    <p class="hero-desc" data-i18n="hero_desc">Zero-cement, foundation-free dome communities that withstand hurricanes and earthquakes while living in complete harmony with nature.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary" data-i18n="hero_cta_join">Get Involved</a>
+      <a href="#technology" class="btn-secondary" data-i18n="hero_cta_learn">Learn More</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-number">0%</div>
+        <div class="hero-stat-text" data-i18n="stat_cement">Cement Used</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">320+</div>
+        <div class="hero-stat-text" data-i18n="stat_wind">km/h Wind Resistance</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">7.6</div>
+        <div class="hero-stat-text" data-i18n="stat_quake">Earthquake Magnitude</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="dome.png" alt="Bioclimatic dome" style="object-position: right top;">
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission">
+  <div class="mission-inner reveal">
+    <div class="section-label" style="color: var(--terra-light);" data-i18n="mission_label">Our Mission</div>
+    <q data-i18n="mission_quote">Building sustainable communities where architecture serves nature, not against it. Homes that breathe with the earth, resist the elements, and leave no trace behind.</q>
+    <div class="dot"></div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY -->
+<section class="technology" id="technology">
+  <div class="tech-header reveal">
+    <div class="section-label" data-i18n="tech_label">Construction Technology</div>
+    <h2 data-i18n="tech_title">How We Build</h2>
+    <p data-i18n="tech_desc">Our domes use ancient earthbag techniques enhanced with modern engineering. No cement, no metal, no foundation required.</p>
+  </div>
+  <div class="tech-grid">
+    <div class="tech-card reveal reveal-delay-1">
+      <div class="tech-icon">&#9651;</div>
+      <h4 data-i18n="tech1_title">No Foundation</h4>
+      <p data-i18n="tech1_desc">Domes are placed directly on the ground, integrating seamlessly into the landscape like natural stone formations.</p>
+    </div>
+    <div class="tech-card reveal reveal-delay-2">
+      <div class="tech-icon">&#9672;</div>
+      <h4 data-i18n="tech2_title">Zero Cement & Metal</h4>
+      <p data-i18n="tech2_desc">Built entirely from natural earth materials using layered bag construction. No industrial processing required.</p>
+    </div>
+    <div class="tech-card reveal reveal-delay-3">
+      <div class="tech-icon">&#9788;</div>
+      <h4 data-i18n="tech3_title">Adaptive Coating</h4>
+      <p data-i18n="tech3_desc">Exterior coating mimics the natural landscape, changing color with humidity from green to dark grey — becoming virtually invisible.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="features-header reveal">
+    <div class="section-label" data-i18n="feat_label">Why Domes</div>
+    <h2 data-i18n="feat_title" data-i18n-html="true">Built to <em>Protect</em></h2>
+  </div>
+  <div class="features-grid">
+    <div class="feature-item reveal reveal-delay-1">
+      <div class="feature-icon">&#9770;</div>
+      <div class="feature-text">
+        <h4 data-i18n="feat1_title">Hurricane Proof</h4>
+        <p data-i18n="feat1_desc">Spherical design deflects winds exceeding 320 km/h. No weak roof-to-wall junctions.</p>
+      </div>
+    </div>
+    <div class="feature-item reveal reveal-delay-2">
+      <div class="feature-icon">&#9041;</div>
+      <div class="feature-text">
+        <h4 data-i18n="feat2_title">Earthquake Resistant</h4>
+        <p data-i18n="feat2_desc">Even force distribution withstands seismic events up to 7.6 magnitude.</p>
+      </div>
+    </div>
+    <div class="feature-item reveal reveal-delay-3">
+      <div class="feature-icon">&#9752;</div>
+      <div class="feature-text">
+        <h4 data-i18n="feat3_title">100% Ecological</h4>
+        <p data-i18n="feat3_desc">Only biodegradable materials and cleaning products. Zero chemical contamination of soil and water.</p>
+      </div>
+    </div>
+    <div class="feature-item reveal reveal-delay-4">
+      <div class="feature-icon">&#9728;</div>
+      <div class="feature-text">
+        <h4 data-i18n="feat4_title">Energy Efficient</h4>
+        <p data-i18n="feat4_desc">Natural thermal regulation reduces heating and cooling costs by up to 70%.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ECOLOGY -->
+<section class="ecology" id="ecology">
+  <div class="ecology-image reveal">
+    <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=700&h=900&fit=crop" alt="Sustainable garden and ecology">
+  </div>
+  <div class="ecology-content">
+    <div class="section-label reveal" data-i18n="eco_label">Ecology & Water</div>
+    <h2 class="reveal reveal-delay-1" data-i18n="eco_title" data-i18n-html="true">Living in Harmony<br>with <em>Nature</em></h2>
+    <p class="ecology-text reveal reveal-delay-2" data-i18n="eco_text">Our communities implement a comprehensive ecological approach. Bioreactor technology processes organic waste through aerobic bacteria, producing clean technical water for irrigation.</p>
+    <div class="eco-features reveal reveal-delay-3">
+      <div class="eco-feature"><span class="eco-check">&#10003;</span> <span data-i18n="eco_f1">Bioreactor wastewater purification</span></div>
+      <div class="eco-feature"><span class="eco-check">&#10003;</span> <span data-i18n="eco_f2">Only biodegradable products permitted</span></div>
+      <div class="eco-feature"><span class="eco-check">&#10003;</span> <span data-i18n="eco_f3">Endemic plant restoration programs</span></div>
+      <div class="eco-feature"><span class="eco-check">&#10003;</span> <span data-i18n="eco_f4">Natural habitat creation for local wildlife</span></div>
+      <div class="eco-feature"><span class="eco-check">&#10003;</span> <span data-i18n="eco_f5">Solar energy and off-grid capabilities</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+  <div class="edu-header reveal">
+    <div class="section-label" style="color: var(--terra-light);" data-i18n="edu_label">Community & Education</div>
+    <h2 data-i18n="edu_title">More Than Just Housing</h2>
+    <p data-i18n="edu_desc">BioSfera creates living ecosystems where people learn, grow, and contribute to a sustainable future.</p>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card reveal reveal-delay-1">
+      <h4 data-i18n="edu1_title">Eco-Education</h4>
+      <p data-i18n="edu1_desc">Dedicated classrooms for theory and practice. School programs teaching ecology, biodiversity, and sustainable living to the next generation.</p>
+    </div>
+    <div class="edu-card reveal reveal-delay-2">
+      <h4 data-i18n="edu2_title">Volunteer Center</h4>
+      <p data-i18n="edu2_desc">International volunteer programs offering accommodation in exchange for nature restoration work. Partnership with NGOs and educational institutions worldwide.</p>
+    </div>
+    <div class="edu-card reveal reveal-delay-3">
+      <h4 data-i18n="edu3_title">Nature Restoration</h4>
+      <p data-i18n="edu3_desc">Active programs to restore natural terraces, plant endemic species, and create habitats for local wildlife including endangered species.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header reveal">
+    <div class="section-label" data-i18n="gallery_label">Visual Journey</div>
+    <h2 class="reveal reveal-delay-1" data-i18n="gallery_title">Feel the Idea</h2>
+    <p class="reveal reveal-delay-2" data-i18n="gallery_desc">Sustainable architecture that becomes one with the landscape.</p>
+  </div>
+  <div class="gallery-grid reveal reveal-delay-2">
+    <div class="gallery-item"><img src="1dom.png" alt="Bioclimatic dome"></div>
+    <div class="gallery-item"><img src="2dome.jpg" alt="Dome construction"></div>
+    <div class="gallery-item"><img src="3dome.jpg" alt="Dome interior"></div>
+    <div class="gallery-item"><img src="4dome.png" alt="Dome community"></div>
+    <div class="gallery-item"><img src="5dome.png" alt="Eco dome landscape"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-info">
+    <div class="section-label reveal" data-i18n="contact_label">Get in Touch</div>
+    <h2 class="reveal reveal-delay-1" data-i18n="contact_title" data-i18n-html="true">Join the<br><em>Movement</em></h2>
+    <p class="ecology-text reveal reveal-delay-2" data-i18n="contact_text">Whether you want to volunteer, collaborate, invest, or simply learn more about bioclimatic dome communities — we would love to hear from you.</p>
+    <div class="contact-details reveal reveal-delay-3">
+      <div class="contact-item">
+        <div class="contact-icon">&#9993;</div>
+        <div class="contact-item-text">
+          <h5 data-i18n="contact_email_label">Email</h5>
+          <a href="mailto:info@biosfera.eco">info@biosfera.eco</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
+        <div class="contact-item-text">
+          <h5 data-i18n="contact_phone_label">WhatsApp</h5>
+          <a href="https://wa.me/34632480101" target="_blank" rel="noopener">+34 632 480 101</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">&#9873;</div>
+        <div class="contact-item-text">
+          <h5 data-i18n="contact_loc_label">Location</h5>
+          <p data-i18n="contact_loc_text">Canary Islands, Spain</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-form reveal reveal-delay-2">
+    <h4 data-i18n="form_title">Send Us a Message</h4>
+    <div class="form-group">
+      <label data-i18n="form_name">Your Name</label>
+      <input type="text" placeholder="Name">
+    </div>
+    <div class="form-group">
+      <label data-i18n="form_email">Your Email</label>
+      <input type="email" placeholder="email@example.com">
+    </div>
+    <div class="form-group">
+      <label data-i18n="form_message">Message</label>
+      <textarea placeholder="Tell us about your interest..."></textarea>
+    </div>
+    <button class="form-submit" data-i18n="form_send">Send Message</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">Bio<span>Sfera</span></div>
+  <p class="footer-text" data-i18n="footer_copy">&copy; 2026 BioSfera. Sustainable living for a better world.</p>
+  <ul class="footer-links">
+    <li><a href="#technology" data-i18n="nav_tech">Technology</a></li>
+    <li><a href="#ecology" data-i18n="nav_ecology">Ecology</a></li>
+    <li><a href="#contact" data-i18n="nav_join">Join Us</a></li>
+  </ul>
+</footer>
+
+<script>
+// Navbar scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 50); });
+
+// Hamburger
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); navLinks.classList.toggle('open'); });
+navLinks.querySelectorAll('a').forEach(link => { link.addEventListener('click', () => { hamburger.classList.remove('active'); navLinks.classList.remove('open'); }); });
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+revealEls.forEach(el => obs.observe(el));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => { a.addEventListener('click', function(e) { e.preventDefault(); const t = document.querySelector(this.getAttribute('href')); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); });
+
+// Translations
+const translations = {
+  en: {
+    nav_tech:'Technology', nav_features:'Features', nav_ecology:'Ecology',
+    nav_education:'Education', nav_gallery:'Gallery', nav_join:'Join Us',
+    hero_tagline:'Sustainable Living Redefined',
+    hero_title:'Bioclimatic Domes<br>for a <em>Better World</em>',
+    hero_desc:'Zero-cement, foundation-free dome communities that withstand hurricanes and earthquakes while living in complete harmony with nature.',
+    hero_cta_join:'Get Involved', hero_cta_learn:'Learn More',
+    stat_cement:'Cement Used', stat_wind:'km/h Wind Resistance', stat_quake:'Earthquake Magnitude',
+    mission_label:'Our Mission',
+    mission_quote:'Building sustainable communities where architecture serves nature, not against it. Homes that breathe with the earth, resist the elements, and leave no trace behind.',
+    tech_label:'Construction Technology', tech_title:'How We Build',
+    tech_desc:'Our domes use ancient earthbag techniques enhanced with modern engineering. No cement, no metal, no foundation required.',
+    tech1_title:'No Foundation', tech1_desc:'Domes are placed directly on the ground, integrating seamlessly into the landscape like natural stone formations.',
+    tech2_title:'Zero Cement & Metal', tech2_desc:'Built entirely from natural earth materials using layered bag construction. No industrial processing required.',
+    tech3_title:'Adaptive Coating', tech3_desc:'Exterior coating mimics the natural landscape, changing color with humidity from green to dark grey \u2014 becoming virtually invisible.',
+    feat_label:'Why Domes', feat_title:'Built to <em>Protect</em>',
+    feat1_title:'Hurricane Proof', feat1_desc:'Spherical design deflects winds exceeding 320 km/h. No weak roof-to-wall junctions.',
+    feat2_title:'Earthquake Resistant', feat2_desc:'Even force distribution withstands seismic events up to 7.6 magnitude.',
+    feat3_title:'100% Ecological', feat3_desc:'Only biodegradable materials and cleaning products. Zero chemical contamination of soil and water.',
+    feat4_title:'Energy Efficient', feat4_desc:'Natural thermal regulation reduces heating and cooling costs by up to 70%.',
+    eco_label:'Ecology & Water', eco_title:'Living in Harmony<br>with <em>Nature</em>',
+    eco_text:'Our communities implement a comprehensive ecological approach. Bioreactor technology processes organic waste through aerobic bacteria, producing clean technical water for irrigation.',
+    eco_f1:'Bioreactor wastewater purification', eco_f2:'Only biodegradable products permitted',
+    eco_f3:'Endemic plant restoration programs', eco_f4:'Natural habitat creation for local wildlife',
+    eco_f5:'Solar energy and off-grid capabilities',
+    edu_label:'Community & Education', edu_title:'More Than Just Housing',
+    edu_desc:'BioSfera creates living ecosystems where people learn, grow, and contribute to a sustainable future.',
+    edu1_title:'Eco-Education', edu1_desc:'Dedicated classrooms for theory and practice. School programs teaching ecology, biodiversity, and sustainable living to the next generation.',
+    edu2_title:'Volunteer Center', edu2_desc:'International volunteer programs offering accommodation in exchange for nature restoration work. Partnership with NGOs and educational institutions worldwide.',
+    edu3_title:'Nature Restoration', edu3_desc:'Active programs to restore natural terraces, plant endemic species, and create habitats for local wildlife including endangered species.',
+    gallery_label:'Visual Journey', gallery_title:'Feel the Idea',
+    gallery_desc:'Sustainable architecture that becomes one with the landscape.',
+    contact_label:'Get in Touch', contact_title:'Join the<br><em>Movement</em>',
+    contact_text:'Whether you want to volunteer, collaborate, invest, or simply learn more about bioclimatic dome communities \u2014 we would love to hear from you.',
+    contact_email_label:'Email', contact_phone_label:'WhatsApp', contact_loc_label:'Location',
+    contact_loc_text:'Canary Islands, Spain',
+    form_title:'Send Us a Message', form_name:'Your Name', form_email:'Your Email', form_message:'Message', form_send:'Send Message',
+    footer_copy:'\u00a9 2026 BioSfera. Sustainable living for a better world.'
+  },
+  es: {
+    nav_tech:'Tecnolog\u00eda', nav_features:'Ventajas', nav_ecology:'Ecolog\u00eda',
+    nav_education:'Educaci\u00f3n', nav_gallery:'Galer\u00eda', nav_join:'\u00danete',
+    hero_tagline:'Vida Sostenible Redefinida',
+    hero_title:'Domos Bioclim\u00e1ticos<br>para un <em>Mundo Mejor</em>',
+    hero_desc:'Comunidades de domos sin cemento ni cimientos que resisten huracanes y terremotos viviendo en completa armon\u00eda con la naturaleza.',
+    hero_cta_join:'Participa', hero_cta_learn:'Saber M\u00e1s',
+    stat_cement:'Cemento Usado', stat_wind:'km/h Resistencia al Viento', stat_quake:'Magnitud S\u00edsmica',
+    mission_label:'Nuestra Misi\u00f3n',
+    mission_quote:'Construyendo comunidades sostenibles donde la arquitectura sirve a la naturaleza, no en su contra. Hogares que respiran con la tierra, resisten los elementos y no dejan huella.',
+    tech_label:'Tecnolog\u00eda Constructiva', tech_title:'C\u00f3mo Construimos',
+    tech_desc:'Nuestros domos utilizan t\u00e9cnicas ancestrales de sacos de tierra mejoradas con ingenier\u00eda moderna. Sin cemento, sin metal, sin cimientos.',
+    tech1_title:'Sin Cimientos', tech1_desc:'Los domos se colocan directamente sobre el suelo, integr\u00e1ndose en el paisaje como formaciones de piedra natural.',
+    tech2_title:'Cero Cemento y Metal', tech2_desc:'Construidos enteramente con materiales naturales usando construcci\u00f3n de sacos por capas. Sin procesamiento industrial.',
+    tech3_title:'Revestimiento Adaptativo', tech3_desc:'El revestimiento exterior imita el paisaje natural, cambiando de color con la humedad del verde al gris oscuro \u2014 haci\u00e9ndose pr\u00e1cticamente invisible.',
+    feat_label:'Por Qu\u00e9 Domos', feat_title:'Construidos para <em>Proteger</em>',
+    feat1_title:'A Prueba de Huracanes', feat1_desc:'El dise\u00f1o esf\u00e9rico desvía vientos superiores a 320 km/h. Sin juntas d\u00e9biles entre techo y paredes.',
+    feat2_title:'Resistentes a Terremotos', feat2_desc:'La distribuci\u00f3n uniforme de fuerzas resiste eventos s\u00edsmicos de hasta 7.6 de magnitud.',
+    feat3_title:'100% Ecol\u00f3gico', feat3_desc:'Solo materiales y productos biodegradables. Cero contaminaci\u00f3n qu\u00edmica del suelo y agua.',
+    feat4_title:'Eficiencia Energ\u00e9tica', feat4_desc:'La regulaci\u00f3n t\u00e9rmica natural reduce los costes de calefacci\u00f3n y refrigeraci\u00f3n hasta un 70%.',
+    eco_label:'Ecolog\u00eda y Agua', eco_title:'Viviendo en Armon\u00eda<br>con la <em>Naturaleza</em>',
+    eco_text:'Nuestras comunidades implementan un enfoque ecol\u00f3gico integral. La tecnolog\u00eda de biorreactores procesa residuos org\u00e1nicos mediante bacterias aer\u00f3bicas, produciendo agua t\u00e9cnica limpia para riego.',
+    eco_f1:'Depuraci\u00f3n de aguas con biorreactores', eco_f2:'Solo productos biodegradables permitidos',
+    eco_f3:'Programas de restauraci\u00f3n de plantas end\u00e9micas', eco_f4:'Creaci\u00f3n de h\u00e1bitat natural para fauna local',
+    eco_f5:'Energ\u00eda solar y capacidad aut\u00f3noma',
+    edu_label:'Comunidad y Educaci\u00f3n', edu_title:'M\u00e1s Que Solo Viviendas',
+    edu_desc:'BioSfera crea ecosistemas vivos donde las personas aprenden, crecen y contribuyen a un futuro sostenible.',
+    edu1_title:'Eco-Educaci\u00f3n', edu1_desc:'Aulas dedicadas para teor\u00eda y pr\u00e1ctica. Programas escolares que ense\u00f1an ecolog\u00eda, biodiversidad y vida sostenible a la pr\u00f3xima generaci\u00f3n.',
+    edu2_title:'Centro de Voluntariado', edu2_desc:'Programas internacionales de voluntariado que ofrecen alojamiento a cambio de trabajo de restauraci\u00f3n natural. Colaboraci\u00f3n con ONGs e instituciones educativas.',
+    edu3_title:'Restauraci\u00f3n Natural', edu3_desc:'Programas activos para restaurar terrazas naturales, plantar especies end\u00e9micas y crear h\u00e1bitats para fauna local incluyendo especies en peligro.',
+    gallery_label:'Viaje Visual', gallery_title:'Siente la Idea',
+    gallery_desc:'Arquitectura sostenible que se funde con el paisaje.',
+    contact_label:'Contacto', contact_title:'\u00danete al<br><em>Movimiento</em>',
+    contact_text:'Ya sea que quieras ser voluntario, colaborar, invertir o simplemente saber m\u00e1s sobre comunidades de domos bioclim\u00e1ticos \u2014 nos encantar\u00eda saber de ti.',
+    contact_email_label:'Correo', contact_phone_label:'WhatsApp', contact_loc_label:'Ubicaci\u00f3n',
+    contact_loc_text:'Islas Canarias, Espa\u00f1a',
+    form_title:'Env\u00edanos un Mensaje', form_name:'Tu Nombre', form_email:'Tu Correo', form_message:'Mensaje', form_send:'Enviar Mensaje',
+    footer_copy:'\u00a9 2026 BioSfera. Vida sostenible para un mundo mejor.'
+  },
+  ru: {
+    nav_tech:'\u0422\u0435\u0445\u043d\u043e\u043b\u043e\u0433\u0438\u044f', nav_features:'\u041f\u0440\u0435\u0438\u043c\u0443\u0449\u0435\u0441\u0442\u0432\u0430', nav_ecology:'\u042d\u043a\u043e\u043b\u043e\u0433\u0438\u044f',
+    nav_education:'\u041e\u0431\u0440\u0430\u0437\u043e\u0432\u0430\u043d\u0438\u0435', nav_gallery:'\u0413\u0430\u043b\u0435\u0440\u0435\u044f', nav_join:'\u041f\u0440\u0438\u0441\u043e\u0435\u0434\u0438\u043d\u0438\u0442\u044c\u0441\u044f',
+    hero_tagline:'\u0423\u0441\u0442\u043e\u0439\u0447\u0438\u0432\u0430\u044f \u0416\u0438\u0437\u043d\u044c \u041d\u043e\u0432\u043e\u0433\u043e \u041f\u043e\u043a\u043e\u043b\u0435\u043d\u0438\u044f',
+    hero_title:'\u0411\u0438\u043e\u043a\u043b\u0438\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u041a\u0443\u043f\u043e\u043b\u0430<br>\u0434\u043b\u044f <em>\u041b\u0443\u0447\u0448\u0435\u0433\u043e \u041c\u0438\u0440\u0430</em>',
+    hero_desc:'\u041a\u0443\u043f\u043e\u043b\u044c\u043d\u044b\u0435 \u0441\u043e\u043e\u0431\u0449\u0435\u0441\u0442\u0432\u0430 \u0431\u0435\u0437 \u0446\u0435\u043c\u0435\u043d\u0442\u0430 \u0438 \u0444\u0443\u043d\u0434\u0430\u043c\u0435\u043d\u0442\u0430, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0432\u044b\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u044e\u0442 \u0443\u0440\u0430\u0433\u0430\u043d\u044b \u0438 \u0437\u0435\u043c\u043b\u0435\u0442\u0440\u044f\u0441\u0435\u043d\u0438\u044f, \u0436\u0438\u0432\u044f \u0432 \u043f\u043e\u043b\u043d\u043e\u0439 \u0433\u0430\u0440\u043c\u043e\u043d\u0438\u0438 \u0441 \u043f\u0440\u0438\u0440\u043e\u0434\u043e\u0439.',
+    hero_cta_join:'\u041f\u0440\u0438\u0441\u043e\u0435\u0434\u0438\u043d\u0438\u0442\u044c\u0441\u044f', hero_cta_learn:'\u0423\u0437\u043d\u0430\u0442\u044c \u0411\u043e\u043b\u044c\u0448\u0435',
+    stat_cement:'\u0426\u0435\u043c\u0435\u043d\u0442\u0430', stat_wind:'\u043a\u043c/\u0447 \u0412\u0435\u0442\u0440\u043e\u0443\u0441\u0442\u043e\u0439\u0447\u0438\u0432\u043e\u0441\u0442\u044c', stat_quake:'\u041c\u0430\u0433\u043d\u0438\u0442\u0443\u0434\u0430 \u0417\u0435\u043c\u043b\u0435\u0442\u0440\u044f\u0441\u0435\u043d\u0438\u044f',
+    mission_label:'\u041d\u0430\u0448\u0430 \u041c\u0438\u0441\u0441\u0438\u044f',
+    mission_quote:'\u0421\u0442\u0440\u043e\u0438\u043c \u0443\u0441\u0442\u043e\u0439\u0447\u0438\u0432\u044b\u0435 \u0441\u043e\u043e\u0431\u0449\u0435\u0441\u0442\u0432\u0430, \u0433\u0434\u0435 \u0430\u0440\u0445\u0438\u0442\u0435\u043a\u0442\u0443\u0440\u0430 \u0441\u043b\u0443\u0436\u0438\u0442 \u043f\u0440\u0438\u0440\u043e\u0434\u0435, \u0430 \u043d\u0435 \u043f\u0440\u043e\u0442\u0438\u0432 \u043d\u0435\u0451. \u0414\u043e\u043c\u0430, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0434\u044b\u0448\u0430\u0442 \u0432\u043c\u0435\u0441\u0442\u0435 \u0441 \u0437\u0435\u043c\u043b\u0451\u0439, \u043f\u0440\u043e\u0442\u0438\u0432\u043e\u0441\u0442\u043e\u044f\u0442 \u0441\u0442\u0438\u0445\u0438\u044f\u043c \u0438 \u043d\u0435 \u043e\u0441\u0442\u0430\u0432\u043b\u044f\u044e\u0442 \u0441\u043b\u0435\u0434\u0430.',
+    tech_label:'\u0422\u0435\u0445\u043d\u043e\u043b\u043e\u0433\u0438\u044f \u0421\u0442\u0440\u043e\u0438\u0442\u0435\u043b\u044c\u0441\u0442\u0432\u0430', tech_title:'\u041a\u0430\u043a \u041c\u044b \u0421\u0442\u0440\u043e\u0438\u043c',
+    tech_desc:'\u041d\u0430\u0448\u0438 \u043a\u0443\u043f\u043e\u043b\u0430 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u044e\u0442 \u0434\u0440\u0435\u0432\u043d\u0438\u0435 \u0442\u0435\u0445\u043d\u0438\u043a\u0438 \u043c\u0435\u0448\u043a\u043e\u0432 \u0441 \u0437\u0435\u043c\u043b\u0451\u0439, \u0443\u0441\u043e\u0432\u0435\u0440\u0448\u0435\u043d\u0441\u0442\u0432\u043e\u0432\u0430\u043d\u043d\u044b\u0435 \u0441\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u043e\u0439 \u0438\u043d\u0436\u0435\u043d\u0435\u0440\u0438\u0435\u0439. \u0411\u0435\u0437 \u0446\u0435\u043c\u0435\u043d\u0442\u0430, \u0431\u0435\u0437 \u043c\u0435\u0442\u0430\u043b\u043b\u0430, \u0431\u0435\u0437 \u0444\u0443\u043d\u0434\u0430\u043c\u0435\u043d\u0442\u0430.',
+    tech1_title:'\u0411\u0435\u0437 \u0424\u0443\u043d\u0434\u0430\u043c\u0435\u043d\u0442\u0430', tech1_desc:'\u041a\u0443\u043f\u043e\u043b\u0430 \u0443\u0441\u0442\u0430\u043d\u0430\u0432\u043b\u0438\u0432\u0430\u044e\u0442\u0441\u044f \u043f\u0440\u044f\u043c\u043e \u043d\u0430 \u0437\u0435\u043c\u043b\u044e, \u0433\u0430\u0440\u043c\u043e\u043d\u0438\u0447\u043d\u043e \u0432\u043f\u0438\u0441\u044b\u0432\u0430\u044f\u0441\u044c \u0432 \u043b\u0430\u043d\u0434\u0448\u0430\u0444\u0442 \u043a\u0430\u043a \u043f\u0440\u0438\u0440\u043e\u0434\u043d\u044b\u0435 \u043a\u0430\u043c\u0435\u043d\u043d\u044b\u0435 \u0444\u043e\u0440\u043c\u0430\u0446\u0438\u0438.',
+    tech2_title:'\u0411\u0435\u0437 \u0426\u0435\u043c\u0435\u043d\u0442\u0430 \u0438 \u041c\u0435\u0442\u0430\u043b\u043b\u0430', tech2_desc:'\u041f\u043e\u043b\u043d\u043e\u0441\u0442\u044c\u044e \u0438\u0437 \u043d\u0430\u0442\u0443\u0440\u0430\u043b\u044c\u043d\u044b\u0445 \u0437\u0435\u043c\u043b\u044f\u043d\u044b\u0445 \u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u043e\u0432 \u043c\u0435\u0442\u043e\u0434\u043e\u043c \u043f\u043e\u0441\u043b\u043e\u0439\u043d\u043e\u0439 \u0443\u043a\u043b\u0430\u0434\u043a\u0438. \u0411\u0435\u0437 \u043f\u0440\u043e\u043c\u044b\u0448\u043b\u0435\u043d\u043d\u043e\u0439 \u043e\u0431\u0440\u0430\u0431\u043e\u0442\u043a\u0438.',
+    tech3_title:'\u0410\u0434\u0430\u043f\u0442\u0438\u0432\u043d\u043e\u0435 \u041f\u043e\u043a\u0440\u044b\u0442\u0438\u0435', tech3_desc:'\u041d\u0430\u0440\u0443\u0436\u043d\u043e\u0435 \u043f\u043e\u043a\u0440\u044b\u0442\u0438\u0435 \u0438\u043c\u0438\u0442\u0438\u0440\u0443\u0435\u0442 \u043b\u0430\u043d\u0434\u0448\u0430\u0444\u0442, \u043c\u0435\u043d\u044f\u044f \u0446\u0432\u0435\u0442 \u0441 \u0432\u043b\u0430\u0436\u043d\u043e\u0441\u0442\u044c\u044e \u043e\u0442 \u0437\u0435\u043b\u0451\u043d\u043e\u0433\u043e \u0434\u043e \u0442\u0451\u043c\u043d\u043e-\u0441\u0435\u0440\u043e\u0433\u043e \u2014 \u0441\u0442\u0430\u043d\u043e\u0432\u044f\u0441\u044c \u043f\u0440\u0430\u043a\u0442\u0438\u0447\u0435\u0441\u043a\u0438 \u043d\u0435\u0432\u0438\u0434\u0438\u043c\u044b\u043c.',
+    feat_label:'\u041f\u043e\u0447\u0435\u043c\u0443 \u041a\u0443\u043f\u043e\u043b\u0430', feat_title:'\u0421\u043e\u0437\u0434\u0430\u043d\u044b <em>\u0417\u0430\u0449\u0438\u0449\u0430\u0442\u044c</em>',
+    feat1_title:'\u0417\u0430\u0449\u0438\u0442\u0430 \u043e\u0442 \u0423\u0440\u0430\u0433\u0430\u043d\u043e\u0432', feat1_desc:'\u0421\u0444\u0435\u0440\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0444\u043e\u0440\u043c\u0430 \u043e\u0442\u043a\u043b\u043e\u043d\u044f\u0435\u0442 \u0432\u0435\u0442\u0435\u0440 \u0441\u0432\u044b\u0448\u0435 320 \u043a\u043c/\u0447. \u041d\u0438\u043a\u0430\u043a\u0438\u0445 \u0441\u043b\u0430\u0431\u044b\u0445 \u0441\u0442\u044b\u043a\u043e\u0432 \u043a\u0440\u044b\u0448\u0438 \u0438 \u0441\u0442\u0435\u043d.',
+    feat2_title:'\u0421\u0435\u0439\u0441\u043c\u043e\u0443\u0441\u0442\u043e\u0439\u0447\u0438\u0432\u043e\u0441\u0442\u044c', feat2_desc:'\u0420\u0430\u0432\u043d\u043e\u043c\u0435\u0440\u043d\u043e\u0435 \u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u0435\u043d\u0438\u0435 \u043d\u0430\u0433\u0440\u0443\u0437\u043a\u0438 \u0432\u044b\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442 \u0437\u0435\u043c\u043b\u0435\u0442\u0440\u044f\u0441\u0435\u043d\u0438\u044f \u0434\u043e 7.6 \u0431\u0430\u043b\u043b\u043e\u0432.',
+    feat3_title:'100% \u042d\u043a\u043e\u043b\u043e\u0433\u0438\u0447\u043d\u043e\u0441\u0442\u044c', feat3_desc:'\u0422\u043e\u043b\u044c\u043a\u043e \u0431\u0438\u043e\u0440\u0430\u0437\u043b\u0430\u0433\u0430\u0435\u043c\u044b\u0435 \u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u044b \u0438 \u0441\u0440\u0435\u0434\u0441\u0442\u0432\u0430. \u041d\u0443\u043b\u0435\u0432\u043e\u0435 \u0445\u0438\u043c\u0438\u0447\u0435\u0441\u043a\u043e\u0435 \u0437\u0430\u0433\u0440\u044f\u0437\u043d\u0435\u043d\u0438\u0435 \u043f\u043e\u0447\u0432\u044b \u0438 \u0432\u043e\u0434\u044b.',
+    feat4_title:'\u042d\u043d\u0435\u0440\u0433\u043e\u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c', feat4_desc:'\u0415\u0441\u0442\u0435\u0441\u0442\u0432\u0435\u043d\u043d\u0430\u044f \u0442\u0435\u0440\u043c\u043e\u0440\u0435\u0433\u0443\u043b\u044f\u0446\u0438\u044f \u0441\u043d\u0438\u0436\u0430\u0435\u0442 \u0437\u0430\u0442\u0440\u0430\u0442\u044b \u043d\u0430 \u043e\u0442\u043e\u043f\u043b\u0435\u043d\u0438\u0435 \u0438 \u043e\u0445\u043b\u0430\u0436\u0434\u0435\u043d\u0438\u0435 \u0434\u043e 70%.',
+    eco_label:'\u042d\u043a\u043e\u043b\u043e\u0433\u0438\u044f \u0438 \u0412\u043e\u0434\u0430', eco_title:'\u0416\u0438\u0437\u043d\u044c \u0432 \u0413\u0430\u0440\u043c\u043e\u043d\u0438\u0438<br>\u0441 <em>\u041f\u0440\u0438\u0440\u043e\u0434\u043e\u0439</em>',
+    eco_text:'\u041d\u0430\u0448\u0438 \u0441\u043e\u043e\u0431\u0449\u0435\u0441\u0442\u0432\u0430 \u0440\u0435\u0430\u043b\u0438\u0437\u0443\u044e\u0442 \u043a\u043e\u043c\u043f\u043b\u0435\u043a\u0441\u043d\u044b\u0439 \u044d\u043a\u043e\u043b\u043e\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u043f\u043e\u0434\u0445\u043e\u0434. \u0422\u0435\u0445\u043d\u043e\u043b\u043e\u0433\u0438\u044f \u0431\u0438\u043e\u0440\u0435\u0430\u043a\u0442\u043e\u0440\u043e\u0432 \u043f\u0435\u0440\u0435\u0440\u0430\u0431\u0430\u0442\u044b\u0432\u0430\u0435\u0442 \u043e\u0440\u0433\u0430\u043d\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u043e\u0442\u0445\u043e\u0434\u044b \u0430\u044d\u0440\u043e\u0431\u043d\u044b\u043c\u0438 \u0431\u0430\u043a\u0442\u0435\u0440\u0438\u044f\u043c\u0438, \u043f\u0440\u043e\u0438\u0437\u0432\u043e\u0434\u044f \u0447\u0438\u0441\u0442\u0443\u044e \u0442\u0435\u0445\u043d\u0438\u0447\u0435\u0441\u043a\u0443\u044e \u0432\u043e\u0434\u0443 \u0434\u043b\u044f \u043f\u043e\u043b\u0438\u0432\u0430.',
+    eco_f1:'\u041e\u0447\u0438\u0441\u0442\u043a\u0430 \u0432\u043e\u0434\u044b \u0431\u0438\u043e\u0440\u0435\u0430\u043a\u0442\u043e\u0440\u0430\u043c\u0438', eco_f2:'\u0422\u043e\u043b\u044c\u043a\u043e \u0431\u0438\u043e\u0440\u0430\u0437\u043b\u0430\u0433\u0430\u0435\u043c\u044b\u0435 \u0441\u0440\u0435\u0434\u0441\u0442\u0432\u0430',
+    eco_f3:'\u041f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u044b \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u044f \u044d\u043d\u0434\u0435\u043c\u0438\u043a\u043e\u0432', eco_f4:'\u0421\u043e\u0437\u0434\u0430\u043d\u0438\u0435 \u0441\u0440\u0435\u0434\u044b \u043e\u0431\u0438\u0442\u0430\u043d\u0438\u044f \u0434\u043b\u044f \u043c\u0435\u0441\u0442\u043d\u043e\u0439 \u0444\u0430\u0443\u043d\u044b',
+    eco_f5:'\u0421\u043e\u043b\u043d\u0435\u0447\u043d\u0430\u044f \u044d\u043d\u0435\u0440\u0433\u0438\u044f \u0438 \u0430\u0432\u0442\u043e\u043d\u043e\u043c\u043d\u043e\u0441\u0442\u044c',
+    edu_label:'\u0421\u043e\u043e\u0431\u0449\u0435\u0441\u0442\u0432\u043e \u0438 \u041e\u0431\u0440\u0430\u0437\u043e\u0432\u0430\u043d\u0438\u0435', edu_title:'\u0411\u043e\u043b\u044c\u0448\u0435 \u0427\u0435\u043c \u041f\u0440\u043e\u0441\u0442\u043e \u0416\u0438\u043b\u044c\u0451',
+    edu_desc:'BioSfera \u0441\u043e\u0437\u0434\u0430\u0451\u0442 \u0436\u0438\u0432\u044b\u0435 \u044d\u043a\u043e\u0441\u0438\u0441\u0442\u0435\u043c\u044b, \u0433\u0434\u0435 \u043b\u044e\u0434\u0438 \u0443\u0447\u0430\u0442\u0441\u044f, \u0440\u0430\u0441\u0442\u0443\u0442 \u0438 \u0432\u043d\u043e\u0441\u044f\u0442 \u0432\u043a\u043b\u0430\u0434 \u0432 \u0443\u0441\u0442\u043e\u0439\u0447\u0438\u0432\u043e\u0435 \u0431\u0443\u0434\u0443\u0449\u0435\u0435.',
+    edu1_title:'\u042d\u043a\u043e-\u041e\u0431\u0440\u0430\u0437\u043e\u0432\u0430\u043d\u0438\u0435', edu1_desc:'\u0421\u043f\u0435\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0435 \u043a\u043b\u0430\u0441\u0441\u044b \u0434\u043b\u044f \u0442\u0435\u043e\u0440\u0438\u0438 \u0438 \u043f\u0440\u0430\u043a\u0442\u0438\u043a\u0438. \u0428\u043a\u043e\u043b\u044c\u043d\u044b\u0435 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u044b \u043f\u043e \u044d\u043a\u043e\u043b\u043e\u0433\u0438\u0438, \u0431\u0438\u043e\u0440\u0430\u0437\u043d\u043e\u043e\u0431\u0440\u0430\u0437\u0438\u044e \u0438 \u0443\u0441\u0442\u043e\u0439\u0447\u0438\u0432\u043e\u043c\u0443 \u043e\u0431\u0440\u0430\u0437\u0443 \u0436\u0438\u0437\u043d\u0438 \u0434\u043b\u044f \u043d\u043e\u0432\u043e\u0433\u043e \u043f\u043e\u043a\u043e\u043b\u0435\u043d\u0438\u044f.',
+    edu2_title:'\u0412\u043e\u043b\u043e\u043d\u0442\u0451\u0440\u0441\u043a\u0438\u0439 \u0426\u0435\u043d\u0442\u0440', edu2_desc:'\u041c\u0435\u0436\u0434\u0443\u043d\u0430\u0440\u043e\u0434\u043d\u044b\u0435 \u0432\u043e\u043b\u043e\u043d\u0442\u0451\u0440\u0441\u043a\u0438\u0435 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u044b \u0441 \u043f\u0440\u043e\u0436\u0438\u0432\u0430\u043d\u0438\u0435\u043c \u0432 \u043e\u0431\u043c\u0435\u043d \u043d\u0430 \u0443\u0447\u0430\u0441\u0442\u0438\u0435 \u0432 \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0438 \u043f\u0440\u0438\u0440\u043e\u0434\u044b. \u0421\u043e\u0442\u0440\u0443\u0434\u043d\u0438\u0447\u0435\u0441\u0442\u0432\u043e \u0441 \u041d\u041a\u041e \u0438 \u0443\u0447\u0435\u0431\u043d\u044b\u043c\u0438 \u0443\u0447\u0440\u0435\u0436\u0434\u0435\u043d\u0438\u044f\u043c\u0438.',
+    edu3_title:'\u0412\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 \u041f\u0440\u0438\u0440\u043e\u0434\u044b', edu3_desc:'\u0410\u043a\u0442\u0438\u0432\u043d\u044b\u0435 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u044b \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u044f \u0442\u0435\u0440\u0440\u0430\u0441, \u0432\u044b\u0441\u0430\u0434\u043a\u0438 \u044d\u043d\u0434\u0435\u043c\u0438\u0447\u043d\u044b\u0445 \u0440\u0430\u0441\u0442\u0435\u043d\u0438\u0439 \u0438 \u0441\u043e\u0437\u0434\u0430\u043d\u0438\u044f \u0441\u0440\u0435\u0434\u044b \u043e\u0431\u0438\u0442\u0430\u043d\u0438\u044f \u0434\u043b\u044f \u043c\u0435\u0441\u0442\u043d\u043e\u0439 \u0444\u0430\u0443\u043d\u044b.',
+    gallery_label:'\u0412\u0438\u0437\u0443\u0430\u043b\u044c\u043d\u043e\u0435 \u041f\u0443\u0442\u0435\u0448\u0435\u0441\u0442\u0432\u0438\u0435', gallery_title:'\u041f\u043e\u0447\u0443\u0432\u0441\u0442\u0432\u0443\u0439 \u0418\u0434\u0435\u044e',
+    gallery_desc:'\u0423\u0441\u0442\u043e\u0439\u0447\u0438\u0432\u0430\u044f \u0430\u0440\u0445\u0438\u0442\u0435\u043a\u0442\u0443\u0440\u0430, \u043a\u043e\u0442\u043e\u0440\u0430\u044f \u0441\u043b\u0438\u0432\u0430\u0435\u0442\u0441\u044f \u0441 \u043b\u0430\u043d\u0434\u0448\u0430\u0444\u0442\u043e\u043c.',
+    contact_label:'\u041a\u043e\u043d\u0442\u0430\u043a\u0442', contact_title:'\u041f\u0440\u0438\u0441\u043e\u0435\u0434\u0438\u043d\u044f\u0439\u0442\u0435\u0441\u044c \u043a<br><em>\u0414\u0432\u0438\u0436\u0435\u043d\u0438\u044e</em>',
+    contact_text:'\u0425\u043e\u0442\u0438\u0442\u0435 \u0441\u0442\u0430\u0442\u044c \u0432\u043e\u043b\u043e\u043d\u0442\u0451\u0440\u043e\u043c, \u0441\u043e\u0442\u0440\u0443\u0434\u043d\u0438\u0447\u0430\u0442\u044c, \u0438\u043d\u0432\u0435\u0441\u0442\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0438\u043b\u0438 \u043f\u0440\u043e\u0441\u0442\u043e \u0443\u0437\u043d\u0430\u0442\u044c \u0431\u043e\u043b\u044c\u0448\u0435 \u043e \u0431\u0438\u043e\u043a\u043b\u0438\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0445 \u043a\u0443\u043f\u043e\u043b\u044c\u043d\u044b\u0445 \u0441\u043e\u043e\u0431\u0449\u0435\u0441\u0442\u0432\u0430\u0445 \u2014 \u043c\u044b \u0431\u0443\u0434\u0435\u043c \u0440\u0430\u0434\u044b \u0432\u0430\u0448\u0435\u043c\u0443 \u043e\u0431\u0440\u0430\u0449\u0435\u043d\u0438\u044e.',
+    contact_email_label:'\u042d\u043b. \u043f\u043e\u0447\u0442\u0430', contact_phone_label:'WhatsApp', contact_loc_label:'\u041b\u043e\u043a\u0430\u0446\u0438\u044f',
+    contact_loc_text:'\u041a\u0430\u043d\u0430\u0440\u0441\u043a\u0438\u0435 \u043e\u0441\u0442\u0440\u043e\u0432\u0430, \u0418\u0441\u043f\u0430\u043d\u0438\u044f',
+    form_title:'\u041d\u0430\u043f\u0438\u0448\u0438\u0442\u0435 \u041d\u0430\u043c', form_name:'\u0412\u0430\u0448\u0435 \u0418\u043c\u044f', form_email:'\u0412\u0430\u0448 Email', form_message:'\u0421\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435', form_send:'\u041e\u0442\u043f\u0440\u0430\u0432\u0438\u0442\u044c',
+    footer_copy:'\u00a9 2026 BioSfera. \u0423\u0441\u0442\u043e\u0439\u0447\u0438\u0432\u0430\u044f \u0436\u0438\u0437\u043d\u044c \u0434\u043b\u044f \u043b\u0443\u0447\u0448\u0435\u0433\u043e \u043c\u0438\u0440\u0430.'
+  }
+};
+
+let currentLang = 'en';
+function setLanguage(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  const t = translations[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) {
+      if (el.hasAttribute('data-i18n-html')) { el.innerHTML = t[key]; }
+      else { el.innerHTML = t[key]; }
+    }
+  });
+  document.querySelectorAll('.lang-btn').forEach(btn => { btn.classList.toggle('active', btn.dataset.lang === lang); });
+}
+document.querySelectorAll('.lang-btn').forEach(btn => { btn.addEventListener('click', () => setLanguage(btn.dataset.lang)); });
+</script>
+</body>
+</html>
